@@ -31,3 +31,12 @@ print("Tears of Steel", format_duration(734), needs_transcoding("h264", 8, "dts"
 # 3. Schreibe transcoding_reason(video_codec, bit_depth, audio_codec), die den
 #    Grund als Text zurückgibt (z. B. "Video-Codec hevc") oder None, wenn der
 #    Film direkt abgespielt werden kann.
+#
+# Zusatzaufgaben (für die Schnellen):
+# 4. Schreibe format_file_size(size_in_bytes), die z. B. "850 MB" oder "1.4 GB"
+#    zurückgibt. Tipp: if/elif und f"{value:.1f}".
+# 5. Baue mit while und input() eine kleine Abfrage: Codec, Bit-Tiefe und
+#    Audio-Codec eingeben, Antwort ausgeben, bis jemand "ende" eingibt.
+#    Was passiert, wenn bei der Bit-Tiefe "zehn" eingegeben wird?
+# 6. Lass die KI needs_transcoding anders schreiben (z. B. in einer Zeile).
+#    Welche Version ist leichter zu lesen? Liefern beide immer dasselbe?

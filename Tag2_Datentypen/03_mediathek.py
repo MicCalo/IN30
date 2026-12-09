@@ -66,3 +66,12 @@ print(all_languages)
 # 2. Berechne die Gesamtdauer der Mediathek in Minuten.
 # 3. Gib alle Dateien aus, die einen deutschen Untertitel haben.
 # 4. Gib alle Dateien aus, die eine Audiospur mit mehr als 2 Kanälen haben.
+#
+# Zusatzaufgaben (für die Schnellen):
+# 5. Sortiere die Mediathek nach Dauer und gib die Titel aus.
+#    Tipp: sorted() mit key=
+# 6. Baue ein Dictionary, das zu jedem Codec die Liste der Dateien enthält:
+#    {"h264": ["Big Buck Bunny (2008).mp4", "Tears of Steel (2012).mkv"], ...}
+# 7. Speichere die Auflösung als Tupel (width, height). Was ergibt
+#    (1920, 1080) > (1920, 800)? Und (1280, 720) > (1920, 800)? Warum?
+# 8. Lass die KI Aufgabe 6 lösen und vergleiche mit deiner Lösung.
