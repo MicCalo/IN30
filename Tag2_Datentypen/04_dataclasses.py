@@ -1,4 +1,3 @@
-# Termin 2, Lektion 4: Dataclasses und Type Hints
 # Dieselbe Mediathek wie in 03_mediathek.py, aber mit eigenen Datentypen.
 # Vorteil: VS Code kennt die Felder, ergänzt sie und meldet Tippfehler.
 
@@ -62,5 +61,5 @@ print(library[0].streams[1])
 
 # Ausprobieren: Zeile einkommentieren und schauen, was VS Code meldet,
 # bevor das Programm läuft. Danach dasselbe mit einem Dictionary in 03_mediathek.py:
-# print(library[0].file_nme)
+#print(library[0].file_nme)
 # MediaFile("Test.mkv", "596", [])

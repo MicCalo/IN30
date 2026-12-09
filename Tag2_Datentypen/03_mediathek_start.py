@@ -1,4 +1,3 @@
-# Termin 2, Lektion 3: Listen und Dictionaries
 # Eine kleine Mediathek, vereinfacht nach der Ausgabe von ffprobe:
 # Jede Datei hat mehrere Spuren (streams): Video, Audio, Untertitel.
 
@@ -32,6 +31,11 @@ library = [
         ],
     },
 ]
+
+
+# Fragen ohne KI:
+print(library[1]["streams"][2]["codec_name"])
+print(library[2]["streams"][3]["language"])
 
 
 # Ab hier schreiben wir den Code gemeinsam.

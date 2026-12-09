@@ -1,7 +1,3 @@
-# Termin 2, Lektion 2: Kontrollstrukturen und Funktionen
-# Muss ein Film für das Abspielen umgewandelt (transkodiert) werden?
-
-
 def format_duration(total_seconds):
     hours = total_seconds // 3600
     minutes = (total_seconds % 3600) // 60

@@ -1,7 +1,4 @@
-# Termin 2, Lektion 1: Datentypen
-# Zuerst vorhersagen (ohne Computer), dann ausführen.
-
-title = "eden"
+title = "Big Buck Bunny"
 year = 2008
 duration_seconds = 596.5
 is_hdr = False

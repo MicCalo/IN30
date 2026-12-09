@@ -1,4 +1,3 @@
-# Termin 2, Lektion 3: Listen und Dictionaries
 # Eine kleine Mediathek, vereinfacht nach der Ausgabe von ffprobe:
 # Jede Datei hat mehrere Spuren (streams): Video, Audio, Untertitel.
 
@@ -67,7 +66,7 @@ print(all_languages)
 # 3. Gib alle Dateien aus, die einen deutschen Untertitel haben.
 # 4. Gib alle Dateien aus, die eine Audiospur mit mehr als 2 Kanälen haben.
 #
-# Zusatzaufgaben (für die Schnellen):
+# Zusatzaufgaben:
 # 5. Sortiere die Mediathek nach Dauer und gib die Titel aus.
 #    Tipp: sorted() mit key=
 # 6. Baue ein Dictionary, das zu jedem Codec die Liste der Dateien enthält:
