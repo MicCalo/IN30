@@ -1,0 +1,15 @@
+# Das Media-Lab. Starten mit:  docker compose up -d
+# Stoppen mit:                 docker compose down
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.4
+    ports:
+      - "8096:8096"
+    volumes:
+      - jellyfin-config:/config
+      - jellyfin-cache:/cache
+      - ./media:/media:ro
+
+volumes:
+  jellyfin-config:
+  jellyfin-cache:
