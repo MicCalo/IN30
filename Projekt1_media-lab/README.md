@@ -12,6 +12,6 @@ welche Filme der Server umwandeln (transkodieren) muss.
 
 ## Ordner
 
-- `media/movies/`: vier Testfilme, je 20 Sekunden (nicht im Repository)
+- `media/movies/`: vier Testfilme, je 20 Sekunden
 - `compose.yaml`: welche Container zum Lab gehören
 - `health_report.py`: der Gesundheitsbericht

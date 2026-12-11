@@ -28,7 +28,7 @@ clients = [
         audio_codecs={"aac", "ac3"},
         subtitle_codecs={"subrip"},
     ),
-    # In Lektion 8 so angepasst, dass es zu dem passt, was Jellyfin im eigenen Browser macht.
+    
     # Beispiel für Chrome ohne HEVC-Unterstützung:
     ClientProfile(
         name="Browser",
