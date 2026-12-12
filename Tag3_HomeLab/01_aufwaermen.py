@@ -21,9 +21,7 @@ print(audio == Stream("audio", "ac3"))
 print(len(streams), streams[-1].codec_name)
 
 # 2. List Comprehension: neu für heute
-all_streams = [stream.codec_name for stream in streams]
-audio_streams = [stream.codec_name for stream in streams if stream.codec_type == "audio"]
-print(audio_streams)
+print([stream.codec_name for stream in streams if stream.codec_type == "audio"])
 
 # 3. Sets: neu für heute
 television_audio = {"aac", "ac3", "aac"}

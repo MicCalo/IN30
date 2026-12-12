@@ -20,19 +20,6 @@ def needs_transcoding(media_file: MediaFile) -> bool:
             return True
     return False
 
-def transcoding_reasons_static(media_file: MediaFile) -> list[str]:
-    reasons = []
-    for stream in media_file.streams:
-        if stream.codec_type == "video" and stream.codec_name != "h264":
-            reasons.append(f"Video-Codec {stream.codec_name}")
-        if stream.codec_type == "video" and stream.bit_depth > 8:
-            reasons.append(f"Farbtiefe {stream.bit_depth} Bit")
-        if stream.codec_type == "audio" and stream.codec_name in ("dts", "truehd"):
-            reasons.append(f"Audio-Codec {stream.codec_name}")
-        if stream.codec_type == "subtitle" and stream.codec_name == "ass":
-            reasons.append("ASS-Untertitel einbrennen")
-    return reasons
-
 def transcoding_reasons(media_file: MediaFile, client: ClientProfile) -> list[str]:
     reasons = []
     for stream in media_file.streams:
@@ -55,20 +42,12 @@ def print_report(client: ClientProfile) -> None:
     for media_file in library:
         reasons = transcoding_reasons(media_file, client)
         if reasons:
-            print(f"  UMWANDELN  {media_file.file_name}: {', '.join(reasons)}")
+            print(f"  \033[41mUMWANDELN\033[0m  \033[1m{media_file.file_name}\033[0m: {', '.join(reasons)}")
         else:
-            print(f"  OK         {media_file.file_name}")
+            print(f"  \033[42mOK\033[0m         \033[1m{media_file.file_name}\033[0m")
     print()
 
-for media_file in library:
-    print(media_file.file_name, needs_transcoding(media_file))
-
-for media_file in library:
-    reasons = transcoding_reasons_static(media_file)
-    if reasons:
-        print(f"UMWANDELN  {media_file.file_name}: {', '.join(reasons)}")
-    else:
-        print(f"OK         {media_file.file_name}")
 
 for client in clients:
     print_report(client)
+ 

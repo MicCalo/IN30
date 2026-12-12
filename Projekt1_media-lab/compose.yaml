@@ -9,6 +9,10 @@ services:
       - jellyfin-config:/config
       - jellyfin-cache:/cache
       - ./media:/media:ro
+  health-report:
+    build: .
+    volumes:
+      - ./media:/media:ro
 
 volumes:
   jellyfin-config:
