@@ -1,5 +1,7 @@
-# Das Media-Lab. Starten mit:  docker compose up -d
-# Stoppen mit:                 docker compose down
+# Das Media-Lab. Starten mit:   docker compose up -d
+# Builde  & starten:            docker compose up -d --build
+# show logs:                    docker logs projekt1_media-lab-health-report-1
+# Stoppen mit:                  docker compose down
 services:
   jellyfin:
     image: jellyfin/jellyfin:12.4

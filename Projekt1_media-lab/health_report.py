@@ -3,6 +3,8 @@
 # Die Daten beschreiben die vier Testfilme in media/movies.
 # Am 19. Dezember lesen wir sie mit ffprobe direkt aus den Dateien.
 
+import os
+
 from catalogue import library, clients
 from models import MediaFile, ClientProfile, Stream
 from media_files import get_media_files
