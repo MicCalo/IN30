@@ -5,6 +5,7 @@
 
 from catalogue import library, clients
 from models import MediaFile, ClientProfile, Stream
+from media_files import get_media_files
 
 
 def streams_of_type(media_file: MediaFile, codec_type: str) -> list[Stream]:
@@ -46,6 +47,11 @@ def print_report(client: ClientProfile) -> None:
         else:
             print(f"  \033[42mOK\033[0m         \033[1m{media_file.file_name}\033[0m")
     print()
+
+files = get_media_files(os.path.abspath(os.path.dirname(__file__)))
+print(f"{len(files)} Medien-Dateien gefunden:")
+for p in files:
+    print("   " + os.path.basename(p))
 
 
 for client in clients:
