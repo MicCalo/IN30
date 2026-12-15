@@ -5,7 +5,7 @@
 import subprocess
 from pathlib import Path
 
-MEDIA_ROOT = Path("media")
+MEDIA_ROOT = Path(__file__).parent.parent / "media"
 DURATION_SECONDS = 20
 VIDEO_SOURCE = "testsrc2=size=1280x720:rate=25"
 AUDIO_SOURCE = "sine=frequency=440:sample_rate=48000"

@@ -1,20 +1,9 @@
 import os
-
-def _find_media_folder(start_path: str) -> str:
-    """Find the media folder by looking for a 'media' subfolder."""
-    
-    current_path = start_path
-    while True:
-        media_path = os.path.join(current_path, "media")
-        if os.path.isdir(media_path):
-            return media_path
-        parent_path = os.path.dirname(current_path)
-        if parent_path == current_path:
-            raise FileNotFoundError("Could not find 'media' folder.")
-        current_path = parent_path
-
+from colors import Colors
 
 def _scan_dir(dir: str, files: list[str]):
+    """ Recursively scan a directory for media files and add them to the list."""
+    
     for entry in os.listdir(dir):
         path = os.path.join(dir, entry)
         if os.path.isdir(path):
@@ -28,7 +17,10 @@ def _scan_dir(dir: str, files: list[str]):
 def get_media_files(start_path: str) -> list[str]:
     """Get a list of media files in the 'media' folder."""
 
-    media_folder = _find_media_folder(start_path)
     media_files = []
-    _scan_dir(media_folder, media_files)
+    media_folder = os.path.join(start_path, 'media')
+    if os.path.exists(media_folder):        
+        _scan_dir(media_folder, media_files)
+    else:
+        print(f"{Colors.RED}Media folder not found!{Colors.END}")
     return media_files

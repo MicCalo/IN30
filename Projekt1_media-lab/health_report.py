@@ -4,11 +4,11 @@
 # Am 19. Dezember lesen wir sie mit ffprobe direkt aus den Dateien.
 
 import os
-
+from colors import Colors
 from catalogue import library, clients
 from models import MediaFile, ClientProfile, Stream
 from media_files import get_media_files
-
+from extract_metadata import extract_metadata
 
 def streams_of_type(media_file: MediaFile, codec_type: str) -> list[Stream]:
     return [stream for stream in media_file.streams if stream.codec_type == codec_type]
@@ -22,6 +22,7 @@ def needs_transcoding(media_file: MediaFile) -> bool:
         if stream.codec_name in ("dts", "truehd"):
             return True
     return False
+
 
 def transcoding_reasons(media_file: MediaFile, client: ClientProfile) -> list[str]:
     reasons = []
@@ -45,15 +46,20 @@ def print_report(client: ClientProfile) -> None:
     for media_file in library:
         reasons = transcoding_reasons(media_file, client)
         if reasons:
-            print(f"  \033[41mUMWANDELN\033[0m  \033[1m{media_file.file_name}\033[0m: {', '.join(reasons)}")
+            print(f"  {Colors.BG_RED}UMWANDELN{Colors.END}  {Colors.BOLD}{media_file.file_name}{Colors.END}: {', '.join(reasons)}")
         else:
-            print(f"  \033[42mOK\033[0m         \033[1m{media_file.file_name}\033[0m")
+            print(f"  {Colors.BG_GREEN}OK{Colors.END}         {Colors.BOLD}{media_file.file_name}{Colors.END}")
     print()
 
 files = get_media_files(os.path.abspath(os.path.dirname(__file__)))
+json_path = os.path.join(os.path.abspath(os.path.dirname(__file__)), 'meta-data')
+os.makedirs(json_path, exist_ok=True)
+
 print(f"{len(files)} Medien-Dateien gefunden:")
+
 for p in files:
     print("   " + os.path.basename(p))
+    extract_metadata(p, json_path)
 
 
 for client in clients:
