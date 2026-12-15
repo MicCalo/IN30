@@ -1,7 +1,7 @@
 # Erzeugt die vier synthetischen Testfilme für das Media-Lab.
-# Braucht ffmpeg im PATH. Im Ordner media-lab ausführen:
+# Braucht ffmpeg im PATH.
 #   python generate_test_media.py
-# Nur für dich als Lehrperson: Die Teilnehmenden bekommen die fertigen Dateien.
+
 import subprocess
 from pathlib import Path
 

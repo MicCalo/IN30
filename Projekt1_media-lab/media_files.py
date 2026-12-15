@@ -3,14 +3,14 @@ from colors import Colors
 
 def _scan_dir(dir: str, files: list[str]):
     """ Recursively scan a directory for media files and add them to the list."""
-    
+
     for entry in os.listdir(dir):
         path = os.path.join(dir, entry)
         if os.path.isdir(path):
             _scan_dir(path, files)
         else:
-            ext = entry.split('.')[-1]
-            if ext in ('mp4', 'mkv', 'avi', 'mov'):
+            extension = entry.split('.')[-1]
+            if extension in ('mp4', 'mkv', 'avi', 'mov'):
                 files.append(path)
 
 
