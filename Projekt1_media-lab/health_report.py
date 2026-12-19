@@ -51,6 +51,5 @@ os.makedirs(json_path, exist_ok=True)
 
 print(f"{len(files)} Medien-Dateien gefunden:")
 for media_file_path in files:
-    print("   " + os.path.basename(media_file_path))
     extract_metadata(media_file_path, json_path)
  
