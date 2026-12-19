@@ -23,5 +23,7 @@ def extract_metadata(media_file_path: str, metadata_folder_path: str):
             check=True) 
     except FileNotFoundError:
         print(f"{Colors.RED}ffprobe not found. It needs to be in PATH.{Colors.END}")
+    except subprocess.CalledProcessError as e:
+        print(f"{Colors.RED}Error running ffprobe on {file_name}: {e}{Colors.END}")
 
     return output_path

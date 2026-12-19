@@ -3,11 +3,11 @@
 
 import os
 from colors import Colors
-from catalogue import library, clients
+from catalogue import clients
 from models import MediaFile, ClientProfile
 from media_files import get_media_files
 from extract_metadata import extract_metadata
-
+from metadata_reader import read_media_file
 
 def transcoding_reasons(media_file: MediaFile, client: ClientProfile) -> list[str]:
     """Determine the reasons why a media file would need to be transcoded for a given client profile. Empty list if no transcoding is needed"""
@@ -28,7 +28,7 @@ def transcoding_reasons(media_file: MediaFile, client: ClientProfile) -> list[st
     return reasons
 
 
-def print_report(client: ClientProfile) -> None:
+def print_report(client: ClientProfile, library: list[MediaFile]) -> None:
     """Print a health report for a given client profile."""
 
     print(f"Gesundheitsbericht für: {client.name}")
@@ -42,14 +42,18 @@ def print_report(client: ClientProfile) -> None:
 
 
 
-for client in clients:
-    print_report(client)
-
 files = get_media_files(os.path.abspath(os.path.dirname(__file__)))
-json_path = os.path.join(os.path.abspath(os.path.dirname(__file__)), 'meta-data')
-os.makedirs(json_path, exist_ok=True)
+metadata_path = os.path.join(os.path.abspath(os.path.dirname(__file__)), 'meta-data')
+os.makedirs(metadata_path, exist_ok=True)
 
+library = []
 print(f"{len(files)} Medien-Dateien gefunden:")
 for media_file_path in files:
-    extract_metadata(media_file_path, json_path)
+    json_path = extract_metadata(media_file_path, metadata_path)
+    media_file = read_media_file(json_path)
+    library.append(media_file)
+
+
+for client in clients:
+    print_report(client, library)
  

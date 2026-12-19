@@ -1,7 +1,7 @@
-# Die Daten des Media-Labs. Am 19. Dezember ersetzen wir library durch ffprobe.
+# Die Daten des Media-Labs. Am 19. Dezember 'library' ersetzt durch ffprobe ( -> extract_metadata.py & metadata_reader.py).
 from models import ClientProfile, MediaFile, Stream
 
-library = [
+old_library = [
     MediaFile("Direct Play H264 AAC (2026).mp4", 20, [
         Stream("video", "h264", bit_depth=8),
         Stream("audio", "aac", language="eng", channels=2),
