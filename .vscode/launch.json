@@ -10,6 +10,13 @@
             "request": "launch",
             "program": "Projekt1_media-lab/health_report.py",
             "console": "integratedTerminal"
+        },
+        {
+            "name": "Download movies",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "Projekt1_media-lab/download_movies.py",
+            "console": "integratedTerminal"
         }
     ]
 }

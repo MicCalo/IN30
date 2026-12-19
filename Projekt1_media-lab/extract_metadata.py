@@ -12,10 +12,10 @@ def extract_metadata(media_file_path: str, metadata_folder_path: str):
     output_path = os.path.join(metadata_folder_path, file_name + ".json")
 
     if os.path.exists(output_path) and os.path.getmtime(output_path) >= os.path.getmtime(media_file_path):
-        print(f"   ✅ aktuell:  {file_name} ")
+        print(f"  ✅ aktuell:  {file_name} ")
         return output_path
     
-    print(f"   ▶️  ffprobe:  {file_name}")
+    print(f"  ▶️  ffprobe:  {file_name}")
     try:
         subprocess.run(
             ['ffprobe', '-v', 'quiet', '-show_format', '-show_streams', '-print_format', 'json', '-o', output_path, file_name],

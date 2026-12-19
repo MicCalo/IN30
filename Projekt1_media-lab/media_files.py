@@ -14,11 +14,11 @@ def _scan_dir(dir: str, files: list[str]):
                 files.append(path)
 
 
-def get_media_files(start_path: str) -> list[str]:
+def get_media_files(media_folder: str) -> list[str]:
     """Get a list of media files in the 'media' folder."""
 
     media_files = []
-    media_folder = os.path.join(start_path, 'media')
+  
     if os.path.exists(media_folder):        
         _scan_dir(media_folder, media_files)
     else:
