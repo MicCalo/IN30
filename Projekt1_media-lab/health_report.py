@@ -1,6 +1,6 @@
 # Media-Lab: Gesundheitsbericht der Mediathek
 
-from importlib.resources import files
+
 import os
 from colors import Colors
 from catalogue import library, clients
@@ -10,7 +10,7 @@ from extract_metadata import extract_metadata
 
 
 def transcoding_reasons(media_file: MediaFile, client: ClientProfile) -> list[str]:
-    """Determine the reasons why a media file would need to be transcoded for a given client profile. empty list if no transcoding is needed"""
+    """Determine the reasons why a media file would need to be transcoded for a given client profile. Empty list if no transcoding is needed"""
     
     reasons = []
     for stream in media_file.streams:
